@@ -34,3 +34,16 @@ assert reduce_order(100_003, (2, 5)) == 16_003
 assert resolves_locally(24, (2, 5), (0, 6, 16, 1))
 assert not resolves_locally(14, (1, 3), (0, 1, 7, 8))
 ```
+
+## Exact dimensions for two sparse jump sets
+
+Run `python certify_tables.py` to certify one representative of every eventual residue class for jumps `(1, 4)` and `(2, 5)`. The program uses breadth-first search on the integers to compute the word-length constants, then breadth-first search on each finite graph. A bit in a landmark mask stands for a vertex pair tied by both the landmark and zero. The program rules out smaller bases by exact intersection tests and checks every displayed basis against all distance vectors.
+
+| Jumps | Representatives | Residues of dimension 3 | Other residues | Least starting order |
+| --- | --- | --- | --- | --- |
+| 1, 4 | 737–744 | 0, 2, 4, 5 modulo 8 | 4 | 27 |
+| 2, 5 | 1169–1178 | 1, 4 modulo 10 | 4 | 32 |
+
+To reproduce the least starting orders as well, run `python certify_tables.py --all-orders`. This also checks every order from 9 to 736 for `(1, 4)` and from 11 to 1168 for `(2, 5)`. Disagreement with a row concerns the predicted value 3 or 4. In these checks an absent basis of size at most four means only that the minimum exceeds four. The jump-dependent transfer theorem in the paper proves that the representative values extend to arbitrarily large orders.
+
+The certificate program also checks the two displayed seven-landmark sets for witness multiplicity two at orders 14 and 20. Both scripts use Python 3.9 or later and the standard library.
